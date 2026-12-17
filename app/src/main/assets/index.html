@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="seg" id="seg">
+      <div class="thumb" id="segThumb"></div>
+      <button data-view="calc" class="on">Calculator</button>
+      <button data-view="units">Units</button>
+      <button data-view="money">Currency</button>
+    </div>
+    <button class="icon-btn" id="histBtn" aria-label="History">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+    </button>
+  </header>
+
+  <main class="views">
+    <!-- ================= CALCULATOR ================= -->
+    <section class="view on" id="view-calc">
+      <div class="display" id="display">
+        <div class="disp-top">
+          <div class="badges"><span class="badge" id="radBadge">RAD</span><span class="badge" id="memBadge">M</span></div>
+          <div id="topLine"></div>
+        </div>
+        <div id="mainLine">0</div>
+        <div id="preview"></div>
+      </div>
+      <div class="keys" id="keys">
+        <div class="sci" id="sci">
+          <button class="s" data-k="lp">(</button>
+          <button class="s" data-k="rp">)</button>
+          <button class="s" data-k="mc">mc</button>
+          <button class="s" data-k="m+">m+</button>
+          <button class="s" data-k="m-">m−</button>
+          <button class="s" data-k="mr" id="mrKey">mr</button>
+
+          <button class="s" data-k="2nd" id="key2nd">2<sup>nd</sup></button>
+          <button class="s" data-k="sq">x<sup>2</sup></button>
+          <button class="s" data-k="cube">x<sup>3</sup></button>
+          <button class="s" data-k="pow">x<sup>y</sup></button>
+          <button class="s" data-k="exp" data-k2="ypow" data-l2="y<sup>x</sup>">e<sup>x</sup></button>
+          <button class="s" data-k="p10" data-k2="p2" data-l2="2<sup>x</sup>">10<sup>x</sup></button>
+
+          <button class="s" data-k="inv"><sup>1</sup>/<sub>x</sub></button>
+          <button class="s" data-k="sqrt"><sup>2</sup>√x</button>
+          <button class="s" data-k="cbrt"><sup>3</sup>√x</button>
+          <button class="s" data-k="yroot"><sup>y</sup>√x</button>
+          <button class="s" data-k="ln" data-k2="logy" data-l2="log<sub>y</sub>">ln</button>
+          <button class="s" data-k="log10" data-k2="log2" data-l2="log<sub>2</sub>">log<sub>10</sub></button>
+
+          <button class="s" data-k="fact">x!</button>
+          <button class="s" data-k="sin" data-k2="asin" data-l2="sin<sup>-1</sup>">sin</button>
+          <button class="s" data-k="cos" data-k2="acos" data-l2="cos<sup>-1</sup>">cos</button>
+          <button class="s" data-k="tan" data-k2="atan" data-l2="tan<sup>-1</sup>">tan</button>
+          <button class="s" data-k="e">e</button>
+          <button class="s" data-k="EE">EE</button>
+
+          <button class="s" data-k="rad" id="radKey">Rad</button>
+          <button class="s" data-k="sinh" data-k2="asinh" data-l2="sinh<sup>-1</sup>">sinh</button>
+          <button class="s" data-k="cosh" data-k2="acosh" data-l2="cosh<sup>-1</sup>">cosh</button>
+          <button class="s" data-k="tanh" data-k2="atanh" data-l2="tanh<sup>-1</sup>">tanh</button>
+          <button class="s" data-k="pi">π</button>
+          <button class="s" data-k="rand">Rand</button>
+        </div>
+
+        <div class="grid">
+          <button class="k fn" data-k="back" id="clearKey">AC</button>
+          <button class="k fn" data-k="neg">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h10M11 7v10M13 29 23 7M20 24h10"/></svg>
+          </button>
+          <button class="k fn" data-k="pct">%</button>
+          <button class="k op" data-k="/">÷</button>
+
+          <button class="k digit" data-k="7">7</button>
+          <button class="k digit" data-k="8">8</button>
+          <button class="k digit" data-k="9">9</button>
+          <button class="k op" data-k="*">×</button>
+
+          <button class="k digit" data-k="4">4</button>
+          <button class="k digit" data-k="5">5</button>
+          <button class="k digit" data-k="6">6</button>
+          <button class="k op" data-k="-">−</button>
+
+          <button class="k digit" data-k="1">1</button>
+          <button class="k digit" data-k="2">2</button>
+          <button class="k digit" data-k="3">3</button>
+          <button class="k op" data-k="+">+</button>
+
+          <button class="k digit" data-k="mode" id="modeKey" aria-label="Scientific mode"></button>
+          <button class="k digit" data-k="0">0</button>
+          <button class="k digit" data-k=".">.</button>
+          <button class="k op" data-k="=">=</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= UNITS ================= -->
+    <section class="view" id="view-units"></section>
+
+    <!-- ================= CURRENCY ================= -->
+    <section class="view" id="view-money"></section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet">
+  <div class="grabber"></div>
+  <div class="sheet-head"><h2 id="sheetTitle"></h2><button id="sheetAction"></button></div>
+  <div class="search" id="searchWrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="text" placeholder="Search" autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+  <div class="list" id="sheetList"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="units.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
